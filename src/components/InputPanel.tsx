@@ -118,7 +118,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({ data, setData }) => {
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1.5">Phone</label>
-              <input type="tel" placeholder="+1 234 567 890" className="w-full bg-white px-4 py-2.5 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-900 shadow-sm" value={data.vcardPhone || ''} onChange={(e) => onChange('vcardPhone', e.target.value)} />
+              <input type="tel" placeholder="+63 912 345 6789" className="w-full bg-white px-4 py-2.5 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-900 shadow-sm" value={data.vcardPhone || ''} onChange={(e) => onChange('vcardPhone', e.target.value)} />
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
@@ -135,7 +135,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({ data, setData }) => {
           <div className="space-y-4">
              <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number</label>
-              <input type="tel" placeholder="+1 234 567 890" className="w-full bg-white px-4 py-2.5 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-900 shadow-sm" value={data.smsPhone || ''} onChange={(e) => onChange('smsPhone', e.target.value)} />
+              <input type="tel" placeholder="+63 912 345 6789" className="w-full bg-white px-4 py-2.5 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-900 shadow-sm" value={data.smsPhone || ''} onChange={(e) => onChange('smsPhone', e.target.value)} />
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1.5">Message</label>

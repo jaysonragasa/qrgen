@@ -9,7 +9,7 @@ import { QrCode, Leaf } from 'lucide-react';
 export default function App() {
   const [data, setData] = useState<QRData>({
     type: 'url',
-    url: 'https://aistudio.google.com/app/build'
+    url: 'https://www.google.com'
   });
 
   const [customization, setCustomization] = useState<QRCustomization>({
@@ -36,8 +36,11 @@ export default function App() {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">
-              QR Generator Pro
+              QR Gen Free
             </h1>
+            <p className="text-sm font-medium text-slate-500">
+              No sign up required. Forever free
+            </p>
           </div>
         </div>
       </header>
