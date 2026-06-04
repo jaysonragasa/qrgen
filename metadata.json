@@ -1,0 +1,6 @@
+{
+  "name": "Flowy QR Generator",
+  "description": "A professional and customizable QR code generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
