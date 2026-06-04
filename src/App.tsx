@@ -18,6 +18,8 @@ export default function App() {
     backgroundColor: '#FFFFFF',
     cornerSquaresColor: '#0F172A', // slate-900
     cornerSquaresType: 'square',
+    cornerDotColor: '#0F172A',
+    cornerDotType: 'square',
     logoImage: null
   });
 

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { QRCustomization, DotType, CornerSquareType } from '../types';
+import { QRCustomization, DotType, CornerSquareType, CornerDotType } from '../types';
 import { Upload, X } from 'lucide-react';
 
 interface StylePanelProps {
@@ -16,6 +16,11 @@ const DOT_TYPES: { id: DotType; label: string }[] = [
 
 const CORNER_TYPES: { id: CornerSquareType; label: string }[] = [
   { id: 'extra-rounded', label: 'Smooth' },
+  { id: 'square', label: 'Square' },
+  { id: 'dot', label: 'Dot' },
+];
+
+const CORNER_DOT_TYPES: { id: CornerDotType; label: string }[] = [
   { id: 'square', label: 'Square' },
   { id: 'dot', label: 'Dot' },
 ];
@@ -66,6 +71,24 @@ export const StylePanel: React.FC<StylePanelProps> = ({ customization, setCustom
                 onChange={(e) => onChange('backgroundColor', e.target.value)}
               />
             </div>
+            <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg flex items-center justify-between">
+              <span className="font-medium text-sm text-slate-700">Corner Box</span>
+              <input
+                type="color"
+                className="w-8 h-8 p-0 border-0 rounded cursor-pointer bg-transparent"
+                value={customization.cornerSquaresColor}
+                onChange={(e) => onChange('cornerSquaresColor', e.target.value)}
+              />
+            </div>
+            <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg flex items-center justify-between">
+              <span className="font-medium text-sm text-slate-700">Corner Dot</span>
+              <input
+                type="color"
+                className="w-8 h-8 p-0 border-0 rounded cursor-pointer bg-transparent"
+                value={customization.cornerDotColor}
+                onChange={(e) => onChange('cornerDotColor', e.target.value)}
+              />
+            </div>
           </div>
         </div>
 
@@ -93,7 +116,7 @@ export const StylePanel: React.FC<StylePanelProps> = ({ customization, setCustom
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-2 mt-4 uppercase tracking-wide">Corner Style</label>
+            <label className="block text-xs font-medium text-slate-500 mb-2 mt-4 uppercase tracking-wide">Corner Box Style</label>
             <div className="flex flex-wrap gap-2">
               {CORNER_TYPES.map(type => (
                 <button
@@ -101,6 +124,25 @@ export const StylePanel: React.FC<StylePanelProps> = ({ customization, setCustom
                   onClick={() => onChange('cornerSquaresType', type.id)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors border ${
                     customization.cornerSquaresType === type.id
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                  }`}
+                >
+                  {type.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-500 mb-2 mt-4 uppercase tracking-wide">Corner Dot Style</label>
+            <div className="flex flex-wrap gap-2">
+              {CORNER_DOT_TYPES.map(type => (
+                <button
+                  key={type.id}
+                  onClick={() => onChange('cornerDotType', type.id)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors border ${
+                    customization.cornerDotType === type.id
                       ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
                       : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
                   }`}

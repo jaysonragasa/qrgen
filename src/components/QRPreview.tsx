@@ -14,12 +14,6 @@ export const QRPreview: React.FC<QRPreviewProps> = ({ dataString, customization 
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const getCornerDotType = (cornerType: CornerSquareType) => {
-        if (cornerType === 'square') return 'square';
-        if (cornerType === 'extra-rounded') return 'dot';
-        return 'dot';
-      };
-
       qrCode.current = new QRCodeStyling({
         width: 320,
         height: 320,
@@ -39,8 +33,8 @@ export const QRPreview: React.FC<QRPreviewProps> = ({ dataString, customization 
           type: customization.cornerSquaresType
         },
         cornersDotOptions: {
-          color: customization.cornerSquaresColor,
-          type: getCornerDotType(customization.cornerSquaresType)
+          color: customization.cornerDotColor,
+          type: customization.cornerDotType
         },
         imageOptions: {
           crossOrigin: "anonymous",
@@ -59,12 +53,6 @@ export const QRPreview: React.FC<QRPreviewProps> = ({ dataString, customization 
   useEffect(() => {
     if (!qrCode.current) return;
     
-    const getCornerDotType = (cornerType: CornerSquareType) => {
-      if (cornerType === 'square') return 'square';
-      if (cornerType === 'extra-rounded') return 'dot';
-      return 'dot';
-    };
-
     qrCode.current.update({
       data: dataString || "https://example.com",
       image: customization.logoImage || undefined,
@@ -80,8 +68,8 @@ export const QRPreview: React.FC<QRPreviewProps> = ({ dataString, customization 
         type: customization.cornerSquaresType
       },
       cornersDotOptions: {
-        color: customization.cornerSquaresColor,
-        type: getCornerDotType(customization.cornerSquaresType)
+        color: customization.cornerDotColor,
+        type: customization.cornerDotType
       },
     });
   }, [dataString, customization]);

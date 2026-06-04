@@ -22,6 +22,7 @@ export interface QRData {
 
 export type DotType = 'rounded' | 'dots' | 'classy' | 'classy-rounded' | 'square' | 'extra-rounded';
 export type CornerSquareType = 'dot' | 'square' | 'extra-rounded';
+export type CornerDotType = 'dot' | 'square';
 
 export interface QRCustomization {
   dotsColor: string;
@@ -29,5 +30,7 @@ export interface QRCustomization {
   backgroundColor: string;
   cornerSquaresColor: string;
   cornerSquaresType: CornerSquareType;
+  cornerDotColor: string;
+  cornerDotType: CornerDotType;
   logoImage: string | null;
 }
