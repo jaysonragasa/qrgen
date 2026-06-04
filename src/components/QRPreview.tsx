@@ -95,6 +95,10 @@ export const QRPreview: React.FC<QRPreviewProps> = ({ dataString, customization 
         <Download size={18} />
         Download HQ Image
       </button>
+      
+      <p className="mt-4 text-xs text-slate-500 text-center max-w-sm px-2 leading-relaxed">
+        <strong>Privacy Note:</strong> We do not save or collect any information you enter. Your data is strictly used to generate the QR code locally on your device.
+      </p>
     </div>
   );
 };

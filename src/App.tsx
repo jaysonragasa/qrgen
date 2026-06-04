@@ -39,7 +39,7 @@ export default function App() {
               QR Gen Free
             </h1>
             <p className="text-sm font-medium text-slate-500">
-              No sign up required. Forever free
+              No sign-up required. No expiration. Forever Free
             </p>
           </div>
         </div>
